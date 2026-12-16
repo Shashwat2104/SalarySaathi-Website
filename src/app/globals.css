@@ -1,0 +1,93 @@
+@import "tailwindcss";
+
+/* Colours come from the app icon and the payslip header. Contrast is checked against white and navy. */
+@theme {
+  --color-*: initial;
+  --color-white: #ffffff;
+  --color-navy: #16335b; /* brand, main buttons */
+  --color-navy-deep: #0e2444; /* hover, footer */
+  --color-navy-line: #35527c; /* rules on navy */
+  --color-navy-soft: #cbd7e8; /* secondary text on navy */
+  --color-saffron: #f0a11b; /* ledger spine, buttons on navy. Never text on white */
+  --color-saffron-soft: #fdf1da;
+  --color-amber-ink: #8a4b06; /* text on saffron-soft */
+  --color-green: #047857; /* money and approved */
+  --color-mint: #a7e8cb; /* selected state, as in the app */
+  --color-mint-soft: #e9f8f1;
+  --color-paper: #f5f7fa; /* alternate sections */
+  --color-rule: #d7dee8; /* hairlines */
+  --color-field: #64748b; /* input borders, 3:1 or more */
+  --color-ink: #0f1b2d;
+  --color-ink-soft: #47556a;
+  --color-danger: #b42318;
+
+  --font-sans: var(--font-inter), system-ui, sans-serif;
+  --font-display: var(--font-jakarta), system-ui, sans-serif;
+
+  --text-display: clamp(2.25rem, 1.5rem + 3.2vw, 4rem);
+  --text-display--line-height: 1.06;
+  --text-display--letter-spacing: -0.03em;
+  --text-title: clamp(1.75rem, 1.35rem + 1.7vw, 2.75rem);
+  --text-title--line-height: 1.14;
+  --text-title--letter-spacing: -0.022em;
+  --text-heading: 1.25rem;
+  --text-heading--line-height: 1.35;
+  --text-heading--letter-spacing: -0.01em;
+  --text-lead: clamp(1.0625rem, 1rem + 0.3vw, 1.25rem);
+  --text-lead--line-height: 1.6;
+
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
+  --shadow-float: 0 24px 60px -24px rgb(14 36 68 / 0.45);
+}
+
+@layer base {
+  html {
+    scroll-padding-top: 6rem;
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    @apply bg-white font-sans text-base leading-relaxed text-ink antialiased;
+  }
+  h1,
+  h2,
+  h3 {
+    @apply font-display font-bold text-balance;
+  }
+  p,
+  li {
+    @apply text-pretty;
+  }
+  :focus-visible {
+    outline: 3px solid var(--color-navy);
+    outline-offset: 3px;
+    border-radius: 4px;
+  }
+  .on-navy :focus-visible {
+    outline-color: var(--color-saffron);
+  }
+}
+
+/* Ruled ledger paper: the brand texture. It fades out behind text, and phones do not show it. */
+@utility ledger-lines {
+  @media (width >= 64rem) {
+    background-image:
+      linear-gradient(to right, var(--ledger-paper, var(--color-paper)) 62%, transparent),
+      repeating-linear-gradient(to bottom, transparent 0 39px, var(--ledger-line, var(--color-rule)) 39px 40px);
+  }
+}
+
+/* Money columns line up. */
+@utility money {
+  font-variant-numeric: tabular-nums;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  ::before,
+  ::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
